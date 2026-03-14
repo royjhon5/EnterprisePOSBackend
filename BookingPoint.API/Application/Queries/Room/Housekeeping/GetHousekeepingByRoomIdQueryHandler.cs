@@ -1,16 +1,16 @@
-﻿using BookingPoint.API.Domain.DatabaseContext;
-using BookingPoint.API.Models.DTO.Room;
-using BookingPoint.API.Services;
+﻿using EnterprisePOS.API.Domain.DatabaseContext;
+using EnterprisePOS.API.Models.DTO.Room;
+using EnterprisePOS.API.Services;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace BookingPoint.API.Application.Queries.Room.Housekeeping
+namespace EnterprisePOS.API.Application.Queries.Room.Housekeeping
 {
     public class GetHousekeepingByRoomIdQueryHandler: IRequestHandler<GetHousekeepingByRoomIdQuery, QueryResult<List<CreateHousekeepingTasksResultDTO>>>, IMediatorHandler
     {
-        private readonly BookingPointDbContext _context;
+        private readonly EnterprisePOSDbContext _context;
 
-        public GetHousekeepingByRoomIdQueryHandler(BookingPointDbContext context)
+        public GetHousekeepingByRoomIdQueryHandler(EnterprisePOSDbContext context)
         {
             _context = context;
         }

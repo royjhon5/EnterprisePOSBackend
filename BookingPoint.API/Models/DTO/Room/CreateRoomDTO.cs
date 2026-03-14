@@ -1,4 +1,4 @@
-﻿namespace BookingPoint.API.Models.DTO.Room
+﻿namespace EnterprisePOS.API.Models.DTO.Room
 {
     public class CreateRoomDTO
     {

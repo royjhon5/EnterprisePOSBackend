@@ -1,6 +1,6 @@
-﻿using BookingPoint.API.Configurations;
-using BookingPoint.API.Services;
-using BookingPoint.API.Services.BlobStorageServices;
+﻿using EnterprisePOS.API.Configurations;
+using EnterprisePOS.API.Services;
+using EnterprisePOS.API.Services.BlobStorageServices;
 using Microsoft.AspNetCore.Identity;
 
 namespace JobPoint.API.Configurations.Registrar

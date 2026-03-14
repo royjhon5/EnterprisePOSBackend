@@ -1,26 +1,26 @@
-﻿using BookingPoint.API.Application;
-using BookingPoint.API.Application.Commands.FileUpload;
-using BookingPoint.API.Application.Commands.PricingRule;
-using BookingPoint.API.Application.Commands.Room;
-using BookingPoint.API.Application.Commands.Room.Amenity;
-using BookingPoint.API.Application.Commands.Room.Comment;
-using BookingPoint.API.Application.Commands.Room.Inventory;
-using BookingPoint.API.Application.Commands.Room.InventoryUsage;
-using BookingPoint.API.Application.Queries;
-using BookingPoint.API.Application.Queries.Room;
-using BookingPoint.API.Application.Queries.Room.Inventory;
-using BookingPoint.API.Constants;
-using BookingPoint.API.Helpers;
-using BookingPoint.API.Models.DTO.Inventory;
-using BookingPoint.API.Models.DTO.PricingRule;
-using BookingPoint.API.Models.DTO.Room;
+﻿using EnterprisePOS.API.Application;
+using EnterprisePOS.API.Application.Commands.FileUpload;
+using EnterprisePOS.API.Application.Commands.PricingRule;
+using EnterprisePOS.API.Application.Commands.Room;
+using EnterprisePOS.API.Application.Commands.Room.Amenity;
+using EnterprisePOS.API.Application.Commands.Room.Comment;
+using EnterprisePOS.API.Application.Commands.Room.Inventory;
+using EnterprisePOS.API.Application.Commands.Room.InventoryUsage;
+using EnterprisePOS.API.Application.Queries;
+using EnterprisePOS.API.Application.Queries.Room;
+using EnterprisePOS.API.Application.Queries.Room.Inventory;
+using EnterprisePOS.API.Constants;
+using EnterprisePOS.API.Helpers;
+using EnterprisePOS.API.Models.DTO.Inventory;
+using EnterprisePOS.API.Models.DTO.PricingRule;
+using EnterprisePOS.API.Models.DTO.Room;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System;
 
-namespace BookingPoint.API.Controllers
+namespace EnterprisePOS.API.Controllers
 {
     /// <summary>
     /// FOR ADMIN TO STAFF MANAGEMENT

@@ -1,6 +1,6 @@
-﻿using BookingPoint.API.Domain.Entities.Inventories;
+﻿using EnterprisePOS.API.Domain.Entities.Inventories;
 
-namespace BookingPoint.API.Models.DTO.Room
+namespace EnterprisePOS.API.Models.DTO.Room
 {
     public class CreateRoomInventoryDTO
     {

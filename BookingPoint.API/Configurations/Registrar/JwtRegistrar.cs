@@ -1,6 +1,6 @@
-﻿using BookingPoint.API.Configurations;
-using BookingPoint.API.Models;
-using BookingPoint.API.Services.AuthServices;
+﻿using EnterprisePOS.API.Configurations;
+using EnterprisePOS.API.Models;
+using EnterprisePOS.API.Services.AuthServices;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;

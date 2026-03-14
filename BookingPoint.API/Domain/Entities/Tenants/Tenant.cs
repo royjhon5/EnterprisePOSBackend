@@ -1,13 +1,13 @@
-﻿using BookingPoint.API.Domain.Entities.Base;
-using BookingPoint.API.Domain.Entities.Bookings;
-using BookingPoint.API.Domain.Entities.Guests;
-using BookingPoint.API.Domain.Entities.Inventories;
-using BookingPoint.API.Domain.Entities.Payments;
-using BookingPoint.API.Domain.Entities.Rooms;
-using BookingPoint.API.Domain.Entities.User;
+﻿using EnterprisePOS.API.Domain.Entities.Base;
+using EnterprisePOS.API.Domain.Entities.Bookings;
+using EnterprisePOS.API.Domain.Entities.Guests;
+using EnterprisePOS.API.Domain.Entities.Inventories;
+using EnterprisePOS.API.Domain.Entities.Payments;
+using EnterprisePOS.API.Domain.Entities.Rooms;
+using EnterprisePOS.API.Domain.Entities.User;
 using Microsoft.EntityFrameworkCore;
 
-namespace BookingPoint.API.Domain.Entities.Tenants
+namespace EnterprisePOS.API.Domain.Entities.Tenants
 {
     public class Tenant : BaseEntity
     {

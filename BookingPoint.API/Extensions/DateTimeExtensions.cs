@@ -1,4 +1,4 @@
-﻿namespace BookingPoint.API.Extensions
+﻿namespace EnterprisePOS.API.Extensions
 {
     public static class DateTimeExtensions
     {

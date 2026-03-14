@@ -1,5 +1,5 @@
-﻿using BookingPoint.API.Constants;
-using BookingPoint.API.Services.Validations.Props;
+﻿using EnterprisePOS.API.Constants;
+using EnterprisePOS.API.Services.Validations.Props;
 using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
@@ -8,7 +8,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BookingPoint.API.Services.Validations
+namespace EnterprisePOS.API.Services.Validations
 {
     public interface IValidator
     {

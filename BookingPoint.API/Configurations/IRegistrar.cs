@@ -1,4 +1,4 @@
-﻿namespace BookingPoint.API.Configurations
+﻿namespace EnterprisePOS.API.Configurations
 {
     public interface IRegistrar
     {

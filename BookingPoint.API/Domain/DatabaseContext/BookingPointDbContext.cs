@@ -1,26 +1,26 @@
-﻿using BookingPoint.API.Domain.Entities.AppSettings;
-using BookingPoint.API.Domain.Entities.Base;
-using BookingPoint.API.Domain.Entities.Bookings;
-using BookingPoint.API.Domain.Entities.Guests;
-using BookingPoint.API.Domain.Entities.Inventories;
-using BookingPoint.API.Domain.Entities.Payments;
-using BookingPoint.API.Domain.Entities.PricingRules;
-using BookingPoint.API.Domain.Entities.Rooms;
-using BookingPoint.API.Domain.Entities.Tenants;
-using BookingPoint.API.Domain.Entities.User;
-using BookingPoint.API.Extensions;
-using BookingPoint.API.Services.TenantServices;
+﻿using EnterprisePOS.API.Domain.Entities.AppSettings;
+using EnterprisePOS.API.Domain.Entities.Base;
+using EnterprisePOS.API.Domain.Entities.Bookings;
+using EnterprisePOS.API.Domain.Entities.Guests;
+using EnterprisePOS.API.Domain.Entities.Inventories;
+using EnterprisePOS.API.Domain.Entities.Payments;
+using EnterprisePOS.API.Domain.Entities.PricingRules;
+using EnterprisePOS.API.Domain.Entities.Rooms;
+using EnterprisePOS.API.Domain.Entities.Tenants;
+using EnterprisePOS.API.Domain.Entities.User;
+using EnterprisePOS.API.Extensions;
+using EnterprisePOS.API.Services.TenantServices;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using System;
 
-namespace BookingPoint.API.Domain.DatabaseContext
+namespace EnterprisePOS.API.Domain.DatabaseContext
 {
-    public class BookingPointDbContext : IdentityDbContext<ApplicationUser>
+    public class EnterprisePOSDbContext : IdentityDbContext<ApplicationUser>
     {
         private readonly ITenantService _tenantService;
 
-        public BookingPointDbContext(DbContextOptions<BookingPointDbContext> options, ITenantService tenantService)
+        public EnterprisePOSDbContext(DbContextOptions<EnterprisePOSDbContext> options, ITenantService tenantService)
             : base(options)
         {
             _tenantService = tenantService;

@@ -1,7 +1,7 @@
 ﻿using Microsoft.OpenApi.Models;
 using Swashbuckle.AspNetCore.SwaggerGen;
 
-namespace BookingPoint.API.Filters
+namespace EnterprisePOS.API.Filters
 {
     public class TenantIdOperationFilter : IOperationFilter
     {

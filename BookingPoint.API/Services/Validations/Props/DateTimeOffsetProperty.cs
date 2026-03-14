@@ -1,4 +1,4 @@
-﻿namespace BookingPoint.API.Services.Validations.Props
+﻿namespace EnterprisePOS.API.Services.Validations.Props
 {
     public class DateTimeOffsetProperty : Property
     {

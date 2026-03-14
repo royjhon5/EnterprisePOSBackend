@@ -1,17 +1,17 @@
-﻿using BookingPoint.API.Domain.DatabaseContext;
-using BookingPoint.API.Models.DTO.Room;
-using BookingPoint.API.Services;
-using BookingPoint.API.Services.Validations.Props;
+﻿using EnterprisePOS.API.Domain.DatabaseContext;
+using EnterprisePOS.API.Models.DTO.Room;
+using EnterprisePOS.API.Services;
+using EnterprisePOS.API.Services.Validations.Props;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace BookingPoint.API.Application.Queries.Room.Inventory
+namespace EnterprisePOS.API.Application.Queries.Room.Inventory
 {
     public class GetRoomInventoryByIdQueryHandler : IRequestHandler<GetRoomInventoryByIdQuery, QueryResult<List<CreateRoomInventoryResultDTO>>>, IMediatorHandler
     {
-        private readonly BookingPointDbContext _context;
+        private readonly EnterprisePOSDbContext _context;
 
-        public GetRoomInventoryByIdQueryHandler(BookingPointDbContext context)
+        public GetRoomInventoryByIdQueryHandler(EnterprisePOSDbContext context)
         {
             _context = context;
         }

@@ -1,7 +1,7 @@
 ﻿
-using BookingPoint.API.Configurations;
-using BookingPoint.API.Models;
-using BookingPoint.API.Models.DTO.BlobStorage;
+using EnterprisePOS.API.Configurations;
+using EnterprisePOS.API.Models;
+using EnterprisePOS.API.Models.DTO.BlobStorage;
 
 namespace JobPoint.API.Configurations.Registrar
 {

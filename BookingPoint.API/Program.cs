@@ -1,11 +1,11 @@
 
 using Hangfire.Dashboard;
 using Hangfire;
-using BookingPoint.API.HangfireDashboard;
-using BookingPoint.API.Extensions;
-using BookingPoint.API.Middlware;
+using EnterprisePOS.API.HangfireDashboard;
+using EnterprisePOS.API.Extensions;
+using EnterprisePOS.API.Middlware;
 
-namespace BookingPoint.API
+namespace EnterprisePOS.API
 {
     public class Program
     {
@@ -50,7 +50,7 @@ namespace BookingPoint.API
                 endpoints.MapControllers();
                 endpoints.MapHangfireDashboard("/hangfire", new DashboardOptions()
                 {
-                    Authorization = new List<IDashboardAuthorizationFilter> { new BookingPointHangfireDashboard() }
+                    Authorization = new List<IDashboardAuthorizationFilter> { new EnterprisePOSHangfireDashboard() }
                 });
             });
 

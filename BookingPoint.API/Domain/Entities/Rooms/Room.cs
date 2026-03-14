@@ -1,8 +1,8 @@
-﻿using BookingPoint.API.Domain.Entities.Base;
-using BookingPoint.API.Domain.Entities.Inventories;
-using BookingPoint.API.Domain.Entities.Tenants;
+﻿using EnterprisePOS.API.Domain.Entities.Base;
+using EnterprisePOS.API.Domain.Entities.Inventories;
+using EnterprisePOS.API.Domain.Entities.Tenants;
 
-namespace BookingPoint.API.Domain.Entities.Rooms
+namespace EnterprisePOS.API.Domain.Entities.Rooms
 {
     public class Room : BaseEntity
     {

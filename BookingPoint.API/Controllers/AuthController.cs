@@ -1,13 +1,13 @@
-﻿using BookingPoint.API.Application.Commands.User;
-using BookingPoint.API.Application;
-using BookingPoint.API.Helpers;
-using BookingPoint.API.Models.DTO.User;
+﻿using EnterprisePOS.API.Application.Commands.User;
+using EnterprisePOS.API.Application;
+using EnterprisePOS.API.Helpers;
+using EnterprisePOS.API.Models.DTO.User;
 using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 
-namespace BookingPoint.API.Controllers
+namespace EnterprisePOS.API.Controllers
 {
     [Route("Auth")]
     public class AuthController : ControllerBase

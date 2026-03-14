@@ -1,15 +1,15 @@
-﻿using BookingPoint.API.Application.Queries.Room;
-using BookingPoint.API.Application;
-using BookingPoint.API.Helpers;
-using BookingPoint.API.Models.DTO.Room;
+﻿using EnterprisePOS.API.Application.Queries.Room;
+using EnterprisePOS.API.Application;
+using EnterprisePOS.API.Helpers;
+using EnterprisePOS.API.Models.DTO.Room;
 using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using BookingPoint.API.Models.DTO.Tenant;
-using BookingPoint.API.Application.Queries.Tenant;
+using EnterprisePOS.API.Models.DTO.Tenant;
+using EnterprisePOS.API.Application.Queries.Tenant;
 using Microsoft.AspNetCore.Authorization;
 
-namespace BookingPoint.API.Controllers
+namespace EnterprisePOS.API.Controllers
 {
     [Authorize]
     [Route("Tenant")]

@@ -1,8 +1,8 @@
 ﻿using Hangfire.Dashboard;
 
-namespace BookingPoint.API.HangfireDashboard
+namespace EnterprisePOS.API.HangfireDashboard
 {
-    public class BookingPointHangfireDashboard : IDashboardAuthorizationFilter
+    public class EnterprisePOSHangfireDashboard : IDashboardAuthorizationFilter
     {
         public bool Authorize(DashboardContext context) => true;
     }

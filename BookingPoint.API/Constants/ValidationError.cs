@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
-namespace BookingPoint.API.Constants
+namespace EnterprisePOS.API.Constants
 {
     public class ErrorObjectResult : ObjectResult
     {

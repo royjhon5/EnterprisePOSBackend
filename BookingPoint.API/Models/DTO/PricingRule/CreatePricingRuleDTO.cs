@@ -1,6 +1,6 @@
-﻿using BookingPoint.API.Domain.Entities.Tenants;
+﻿using EnterprisePOS.API.Domain.Entities.Tenants;
 
-namespace BookingPoint.API.Models.DTO.PricingRule
+namespace EnterprisePOS.API.Models.DTO.PricingRule
 {
     public class CreatePricingRuleDTO
     {

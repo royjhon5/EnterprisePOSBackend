@@ -1,20 +1,20 @@
-﻿using BookingPoint.API.Constants;
-using BookingPoint.API.Domain.DatabaseContext;
-using BookingPoint.API.Domain.Entities.User;
-using BookingPoint.API.Models.DTO.User;
-using BookingPoint.API.Services;
-using BookingPoint.API.Services.AuthServices;
-using BookingPoint.API.Services.Validations.Props;
+﻿using EnterprisePOS.API.Constants;
+using EnterprisePOS.API.Domain.DatabaseContext;
+using EnterprisePOS.API.Domain.Entities.User;
+using EnterprisePOS.API.Models.DTO.User;
+using EnterprisePOS.API.Services;
+using EnterprisePOS.API.Services.AuthServices;
+using EnterprisePOS.API.Services.Validations.Props;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System.Net;
 
-namespace BookingPoint.API.Application.Commands.User
+namespace EnterprisePOS.API.Application.Commands.User
 {
     public class LoginUserCommandHandler : IRequestHandler<LoginUserCommand, CommandResult<LoginUserDTO>>, IMediatorHandler
     {
-        private readonly BookingPointDbContext _context;
+        private readonly EnterprisePOSDbContext _context;
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly IAuthService _authService;
@@ -22,7 +22,7 @@ namespace BookingPoint.API.Application.Commands.User
         public LoginUserCommandHandler(SignInManager<ApplicationUser> signInManager,
             UserManager<ApplicationUser> userManager,
             IAuthService authService,
-            BookingPointDbContext context)
+            EnterprisePOSDbContext context)
         {
             _signInManager = signInManager;
             _userManager = userManager;

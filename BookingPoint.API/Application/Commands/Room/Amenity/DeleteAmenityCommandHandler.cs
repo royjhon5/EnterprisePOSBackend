@@ -1,11 +1,11 @@
-﻿using BookingPoint.API.Constants;
-using BookingPoint.API.Domain.DatabaseContext;
-using BookingPoint.API.Services;
-using BookingPoint.API.Services.Validations.Props;
+﻿using EnterprisePOS.API.Constants;
+using EnterprisePOS.API.Domain.DatabaseContext;
+using EnterprisePOS.API.Services;
+using EnterprisePOS.API.Services.Validations.Props;
 using MediatR;
 using static Dapper.SqlMapper;
 
-namespace BookingPoint.API.Application.Commands.Room.Amenity
+namespace EnterprisePOS.API.Application.Commands.Room.Amenity
 {
     /// <summary>
     /// FACILITY – Represents room facilities.
@@ -16,9 +16,9 @@ namespace BookingPoint.API.Application.Commands.Room.Amenity
     /// <returns></returns>
     public class DeleteAmenityCommandHandler : IRequestHandler<DeleteAmenityCommand, CommandResult<bool>>, IMediatorHandler
     {
-        private readonly BookingPointDbContext _context;
+        private readonly EnterprisePOSDbContext _context;
 
-        public DeleteAmenityCommandHandler(BookingPointDbContext context)
+        public DeleteAmenityCommandHandler(EnterprisePOSDbContext context)
         {
             _context = context;
         }

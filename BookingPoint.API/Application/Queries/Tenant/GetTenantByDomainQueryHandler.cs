@@ -1,18 +1,18 @@
-﻿using BookingPoint.API.Domain.DatabaseContext;
-using BookingPoint.API.Models.DTO.Tenant;
-using BookingPoint.API.Services;
-using BookingPoint.API.Services.Validations.Props;
+﻿using EnterprisePOS.API.Domain.DatabaseContext;
+using EnterprisePOS.API.Models.DTO.Tenant;
+using EnterprisePOS.API.Services;
+using EnterprisePOS.API.Services.Validations.Props;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using System.Runtime.CompilerServices;
 
-namespace BookingPoint.API.Application.Queries.Tenant
+namespace EnterprisePOS.API.Application.Queries.Tenant
 {
     public class GetTenantByDomainQueryHandler : IRequestHandler<GetTenantByDomainQuery, QueryResult<CreateTenantResultDTO>>, IMediatorHandler
     {
-        private readonly BookingPointDbContext _context;
+        private readonly EnterprisePOSDbContext _context;
 
-        public GetTenantByDomainQueryHandler(BookingPointDbContext context)
+        public GetTenantByDomainQueryHandler(EnterprisePOSDbContext context)
         {
             _context = context;
         }

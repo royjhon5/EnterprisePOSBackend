@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace BookingPoint.API.Migrations
+namespace EnterprisePOS.API.Migrations
 {
     /// <inheritdoc />
     public partial class UpdateDatabaseAddedAppSettingsTableForAppConfiguration : Migration

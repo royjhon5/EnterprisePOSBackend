@@ -1,17 +1,17 @@
-﻿using BookingPoint.API.Constants;
-using BookingPoint.API.Domain.DatabaseContext;
-using BookingPoint.API.Models.DTO.Room;
-using BookingPoint.API.Services;
+﻿using EnterprisePOS.API.Constants;
+using EnterprisePOS.API.Domain.DatabaseContext;
+using EnterprisePOS.API.Models.DTO.Room;
+using EnterprisePOS.API.Services;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace BookingPoint.API.Application.Queries.Room
+namespace EnterprisePOS.API.Application.Queries.Room
 {
     public class GetRoomsBySearchQueryHandler : IRequestHandler<GetRoomsBySearchQuery, QueryResult<List<CreateRoomResultDTO>>>, IMediatorHandler
     {
-        private readonly BookingPointDbContext _context;
+        private readonly EnterprisePOSDbContext _context;
 
-        public GetRoomsBySearchQueryHandler(BookingPointDbContext context)
+        public GetRoomsBySearchQueryHandler(EnterprisePOSDbContext context)
         {
             _context = context;
         }

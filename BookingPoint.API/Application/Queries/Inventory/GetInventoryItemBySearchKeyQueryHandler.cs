@@ -1,19 +1,19 @@
-﻿using BookingPoint.API.Domain.DatabaseContext;
-using BookingPoint.API.Domain.Entities.Inventories;
-using BookingPoint.API.Domain.Entities.PricingRules;
-using BookingPoint.API.Helpers;
-using BookingPoint.API.Models.DTO.Inventory;
-using BookingPoint.API.Services;
+﻿using EnterprisePOS.API.Domain.DatabaseContext;
+using EnterprisePOS.API.Domain.Entities.Inventories;
+using EnterprisePOS.API.Domain.Entities.PricingRules;
+using EnterprisePOS.API.Helpers;
+using EnterprisePOS.API.Models.DTO.Inventory;
+using EnterprisePOS.API.Services;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace BookingPoint.API.Application.Queries.Inventory
+namespace EnterprisePOS.API.Application.Queries.Inventory
 {
     public class GetInventoryItemBySearchKeyQueryHandler: IRequestHandler<GetInventoryItemBySearchKeyQuery, QueryPageResult<List<CreateInvtentoryItemResultDTO>>>, IMediatorHandler
     {
-        private readonly BookingPointDbContext _context;
+        private readonly EnterprisePOSDbContext _context;
 
-        public GetInventoryItemBySearchKeyQueryHandler(BookingPointDbContext context)
+        public GetInventoryItemBySearchKeyQueryHandler(EnterprisePOSDbContext context)
         {
             _context = context;
         }

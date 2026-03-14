@@ -1,4 +1,4 @@
-﻿namespace BookingPoint.API.Services.BlobStorageServices
+﻿namespace EnterprisePOS.API.Services.BlobStorageServices
 {
     public interface IStorageBlobService
     {

@@ -1,9 +1,9 @@
-﻿using BookingPoint.API.Application;
-using BookingPoint.API.Constants;
+﻿using EnterprisePOS.API.Application;
+using EnterprisePOS.API.Constants;
 using System.Net;
 using System.Text.Json;
 
-namespace BookingPoint.API.Middlware
+namespace EnterprisePOS.API.Middlware
 {
     public class GlobalExceptionMiddleware
     {

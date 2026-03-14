@@ -1,19 +1,19 @@
-﻿using BookingPoint.API.Domain.Entities.Tenants;
+﻿using EnterprisePOS.API.Domain.Entities.Tenants;
 using static Microsoft.ApplicationInsights.MetricDimensionNames.TelemetryContext;
 using System;
-using BookingPoint.API.Domain.DatabaseContext;
+using EnterprisePOS.API.Domain.DatabaseContext;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
-using BookingPoint.API.Domain.Entities.User;
-using BookingPoint.API.Constants;
-using BookingPoint.API.Domain.Entities.Rooms;
-using BookingPoint.API.Domain.Entities.PricingRules;
+using EnterprisePOS.API.Domain.Entities.User;
+using EnterprisePOS.API.Constants;
+using EnterprisePOS.API.Domain.Entities.Rooms;
+using EnterprisePOS.API.Domain.Entities.PricingRules;
 
-namespace BookingPoint.API.Domain.DataSeed
+namespace EnterprisePOS.API.Domain.DataSeed
 {
     public static class Seed
     {
-        public static async Task InitializeAsync(BookingPointDbContext context,
+        public static async Task InitializeAsync(EnterprisePOSDbContext context,
              RoleManager<ApplicationUserRole> roleManager,
              UserManager<ApplicationUser> userManager)
         {

@@ -1,7 +1,7 @@
-﻿using BookingPoint.API.Configurations;
+﻿using EnterprisePOS.API.Configurations;
 using System.Globalization;
 
-namespace BookingPoint.API
+namespace EnterprisePOS.API
 {
     public class Startup
     {

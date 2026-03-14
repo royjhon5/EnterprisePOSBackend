@@ -1,7 +1,7 @@
-﻿using BookingPoint.API.Domain.Entities.Base;
-using BookingPoint.API.Domain.Entities.User;
+﻿using EnterprisePOS.API.Domain.Entities.Base;
+using EnterprisePOS.API.Domain.Entities.User;
 
-namespace BookingPoint.API.Domain.Entities.Rooms
+namespace EnterprisePOS.API.Domain.Entities.Rooms
 {
     public class MaintenanceRequest: BaseEntity
     {

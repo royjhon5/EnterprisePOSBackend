@@ -1,8 +1,8 @@
-﻿using BookingPoint.API.Configurations;
-using BookingPoint.API.Filters;
+﻿using EnterprisePOS.API.Configurations;
+using EnterprisePOS.API.Filters;
 using Microsoft.OpenApi.Models;
 
-namespace BookingPoint.API.Configurations.Registrar
+namespace EnterprisePOS.API.Configurations.Registrar
 {
     public class SwaggerRegistrar : IRegistrar
     {
@@ -12,7 +12,7 @@ namespace BookingPoint.API.Configurations.Registrar
             {
                 swagger.SwaggerDoc("v1", new OpenApiInfo
                 {
-                    Title = "BookingPoint API",
+                    Title = "EnterprisePOS API",
                     Version = "v1"
                 });
                 var xmlFile = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";

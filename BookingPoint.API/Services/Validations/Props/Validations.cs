@@ -1,8 +1,8 @@
-﻿using BookingPoint.API.Constants;
+﻿using EnterprisePOS.API.Constants;
 using System.Reflection;
 using System.Text;
 
-namespace BookingPoint.API.Services.Validations.Props
+namespace EnterprisePOS.API.Services.Validations.Props
 {
     public interface IValidator
     {
