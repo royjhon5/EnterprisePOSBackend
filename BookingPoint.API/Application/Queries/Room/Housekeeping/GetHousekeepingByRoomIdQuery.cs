@@ -1,0 +1,9 @@
+﻿using BookingPoint.API.Models.DTO.Room;
+using MediatR;
+
+namespace BookingPoint.API.Application.Queries.Room.Housekeeping
+{
+    public record GetHousekeepingByRoomIdQuery(long RoomId, int Take = 75): IRequest<QueryResult<List<CreateHousekeepingTasksResultDTO>>>
+    {
+    }
+}

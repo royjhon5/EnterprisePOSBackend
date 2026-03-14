@@ -1,0 +1,70 @@
+﻿using BookingPoint.API.Domain.DatabaseContext;
+using BookingPoint.API.Models.DTO.Tenant;
+using BookingPoint.API.Services;
+using BookingPoint.API.Services.Validations.Props;
+using MediatR;
+using Microsoft.EntityFrameworkCore;
+using System.Runtime.CompilerServices;
+
+namespace BookingPoint.API.Application.Queries.Tenant
+{
+    public class GetTenantByDomainQueryHandler : IRequestHandler<GetTenantByDomainQuery, QueryResult<CreateTenantResultDTO>>, IMediatorHandler
+    {
+        private readonly BookingPointDbContext _context;
+
+        public GetTenantByDomainQueryHandler(BookingPointDbContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<QueryResult<CreateTenantResultDTO>> Handle(GetTenantByDomainQuery request, CancellationToken cancellationToken)
+        {
+            var validator = new Validator();
+            validator.IsString(request.Domain, nameof(request.Domain), true).Min(1).Max(175);
+
+            if (validator.ContainsError())
+            {
+                return new QueryResult<CreateTenantResultDTO>
+                {
+                    StatusCode = System.Net.HttpStatusCode.BadRequest,
+                    ValidatorError = validator.AsValidationError()
+                };
+            }
+
+            var result = await _context.Tenants.Include(c =>c.TenantSettings)
+                .FirstOrDefaultAsync(c => c.Domain.ToLower() == request.Domain.ToLower());
+
+            if (result is null) return new QueryResult<CreateTenantResultDTO>
+            {
+                StatusCode = System.Net.HttpStatusCode.BadRequest,
+                ValidatorError = new Constants.ValidationError
+                {
+                    Message = "Record not found!"
+                }
+            };
+
+            return new QueryResult<CreateTenantResultDTO>
+            {
+                Response = new CreateTenantResultDTO
+                {
+                    Address = result.Address,
+                    City = result.City,
+                    Name = result.Name,
+                    Code = result.Code,
+                    ContactNumber = result.ContactNumber,
+                    Description = result.Description,
+                    Domain = result.Domain,
+                    Email = result.Email,
+                    Id = result.Id,
+                    Region = result.Region,
+                    Settings = result.TenantSettings?.Select(c => new CreateTenantSettingsResultDTO
+                    {
+                        Id = c.Id,
+                        Key = c.Key,
+                        Value = c.Value,
+                    }).ToList()
+                }
+            };
+        }
+    }
+}
