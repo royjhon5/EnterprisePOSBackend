@@ -1,6 +1,6 @@
-﻿using BookingPoint.API.Services.TenantServices;
+﻿using EnterprisePOS.API.Services.TenantServices;
 
-namespace BookingPoint.API.Middlware
+namespace EnterprisePOS.API.Middlware
 {
     public class TenantMiddleware
     {

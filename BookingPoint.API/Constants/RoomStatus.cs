@@ -1,4 +1,4 @@
-﻿namespace BookingPoint.API.Constants
+﻿namespace EnterprisePOS.API.Constants
 {
     public class RoomStatus
     {

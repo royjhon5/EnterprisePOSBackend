@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using System.IdentityModel.Tokens.Jwt;
 
-namespace BookingPoint.API.Helpers
+namespace EnterprisePOS.API.Helpers
 {
     public static class JWTHeplers
     {

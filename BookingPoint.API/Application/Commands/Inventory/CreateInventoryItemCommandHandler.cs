@@ -1,15 +1,15 @@
-﻿using BookingPoint.API.Domain.DatabaseContext;
-using BookingPoint.API.Services;
-using BookingPoint.API.Services.Validations.Props;
+﻿using EnterprisePOS.API.Domain.DatabaseContext;
+using EnterprisePOS.API.Services;
+using EnterprisePOS.API.Services.Validations.Props;
 using MediatR;
 
-namespace BookingPoint.API.Application.Commands.Inventory
+namespace EnterprisePOS.API.Application.Commands.Inventory
 {
     public class CreateInventoryItemCommandHandler : IRequestHandler<CreateInventoryItemCommand, CommandResult<long>>, IMediatorHandler
     {
-        private readonly BookingPointDbContext _context;
+        private readonly EnterprisePOSDbContext _context;
 
-        public CreateInventoryItemCommandHandler(BookingPointDbContext context)
+        public CreateInventoryItemCommandHandler(EnterprisePOSDbContext context)
         {
             _context = context;
         }

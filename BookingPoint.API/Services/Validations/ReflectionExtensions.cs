@@ -5,7 +5,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BookingPoint.API.Services.Validations
+namespace EnterprisePOS.API.Services.Validations
 {
     public static class ReflectionExtensions
     {

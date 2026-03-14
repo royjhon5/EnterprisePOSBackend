@@ -1,4 +1,4 @@
-﻿namespace BookingPoint.API.Models.DTO.Tenant
+﻿namespace EnterprisePOS.API.Models.DTO.Tenant
 {
     public class CreateTenantDTO
     {

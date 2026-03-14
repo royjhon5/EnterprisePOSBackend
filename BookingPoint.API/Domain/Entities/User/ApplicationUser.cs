@@ -1,7 +1,7 @@
-﻿using BookingPoint.API.Domain.Entities.Tenants;
+﻿using EnterprisePOS.API.Domain.Entities.Tenants;
 using Microsoft.AspNetCore.Identity;
 
-namespace BookingPoint.API.Domain.Entities.User
+namespace EnterprisePOS.API.Domain.Entities.User
 {
     public class ApplicationUser : IdentityUser
     {

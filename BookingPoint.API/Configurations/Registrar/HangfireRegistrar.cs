@@ -1,4 +1,4 @@
-﻿using BookingPoint.API.Configurations;
+﻿using EnterprisePOS.API.Configurations;
 using Hangfire;
 using Hangfire.SqlServer;
 

@@ -1,15 +1,15 @@
-﻿using BookingPoint.API.Domain.DatabaseContext;
-using BookingPoint.API.Services;
-using BookingPoint.API.Services.Validations.Props;
+﻿using EnterprisePOS.API.Domain.DatabaseContext;
+using EnterprisePOS.API.Services;
+using EnterprisePOS.API.Services.Validations.Props;
 using MediatR;
 
-namespace BookingPoint.API.Application.Commands.PricingRule
+namespace EnterprisePOS.API.Application.Commands.PricingRule
 {
     public class UpdateRoomPricingRuleCommandHandler: IRequestHandler<UpdateRoomPricingRuleCommand, CommandResult<bool>>, IMediatorHandler
     {
-        private readonly BookingPointDbContext _context;
+        private readonly EnterprisePOSDbContext _context;
 
-        public UpdateRoomPricingRuleCommandHandler(BookingPointDbContext context)
+        public UpdateRoomPricingRuleCommandHandler(EnterprisePOSDbContext context)
         {
             _context = context;
         }

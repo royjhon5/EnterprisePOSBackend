@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
-using BookingPoint.API.Extensions;
+using EnterprisePOS.API.Extensions;
 
-namespace BookingPoint.API.Domain.Entities.Base
+namespace EnterprisePOS.API.Domain.Entities.Base
 {
     public class BaseEntity
     {

@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using System.Net;
 
-namespace BookingPoint.API.Helpers
+namespace EnterprisePOS.API.Helpers
 {
     public static class ResultHelper
     {

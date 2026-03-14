@@ -1,18 +1,18 @@
-﻿using BookingPoint.API.Application.Queries.Inventory;
-using BookingPoint.API.Application;
-using BookingPoint.API.Helpers;
-using BookingPoint.API.Models.DTO.Inventory;
-using BookingPoint.API.Models;
+﻿using EnterprisePOS.API.Application.Queries.Inventory;
+using EnterprisePOS.API.Application;
+using EnterprisePOS.API.Helpers;
+using EnterprisePOS.API.Models.DTO.Inventory;
+using EnterprisePOS.API.Models;
 using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using BookingPoint.API.Models.DTO.Room;
-using BookingPoint.API.Application.Queries.Room.Housekeeping;
-using BookingPoint.API.Application.Commands.Inventory;
-using BookingPoint.API.Application.Commands.Room.Housekeeping;
+using EnterprisePOS.API.Models.DTO.Room;
+using EnterprisePOS.API.Application.Queries.Room.Housekeeping;
+using EnterprisePOS.API.Application.Commands.Inventory;
+using EnterprisePOS.API.Application.Commands.Room.Housekeeping;
 using Microsoft.AspNetCore.Authorization;
 
-namespace BookingPoint.API.Controllers
+namespace EnterprisePOS.API.Controllers
 {
     [Authorize]
     [Route("Housekeeping")]

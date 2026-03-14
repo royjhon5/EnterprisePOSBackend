@@ -1,5 +1,5 @@
-﻿using BookingPoint.API.Constants;
-using BookingPoint.API.Models;
+﻿using EnterprisePOS.API.Constants;
+using EnterprisePOS.API.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,7 +7,7 @@ using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BookingPoint.API.Application
+namespace EnterprisePOS.API.Application
 {
     public class QueryPageResult<T>
     {

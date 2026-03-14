@@ -1,6 +1,6 @@
-﻿using BookingPoint.API.Domain.Entities.Base;
+﻿using EnterprisePOS.API.Domain.Entities.Base;
 
-namespace BookingPoint.API.Domain.Entities.Tenants
+namespace EnterprisePOS.API.Domain.Entities.Tenants
 {
     public class TenantSetting : BaseEntity
     {

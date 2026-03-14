@@ -1,8 +1,8 @@
-﻿using BookingPoint.API.Domain.DatabaseContext;
+﻿using EnterprisePOS.API.Domain.DatabaseContext;
 using Microsoft.EntityFrameworkCore;
 using System;
 
-namespace BookingPoint.API.Services.TenantServices
+namespace EnterprisePOS.API.Services.TenantServices
 {
     public class TenantService : ITenantService
     {
@@ -19,7 +19,7 @@ namespace BookingPoint.API.Services.TenantServices
         public async Task SetTenantAsync(string host)
         {
             using var scope = _scopeFactory.CreateScope();
-            var db = scope.ServiceProvider.GetRequiredService<BookingPointDbContext>();
+            var db = scope.ServiceProvider.GetRequiredService<EnterprisePOSDbContext>();
 
             host = host.ToLower() ?? "localhost";
             var tenant = await db.Tenants

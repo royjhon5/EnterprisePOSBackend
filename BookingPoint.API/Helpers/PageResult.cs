@@ -1,7 +1,7 @@
-﻿using BookingPoint.API.Models;
+﻿using EnterprisePOS.API.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace BookingPoint.API.Helpers
+namespace EnterprisePOS.API.Helpers
 {
     public class PageResult<T>
     {

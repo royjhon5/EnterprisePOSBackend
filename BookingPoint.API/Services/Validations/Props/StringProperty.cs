@@ -6,7 +6,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
-namespace BookingPoint.API.Services.Validations.Props
+namespace EnterprisePOS.API.Services.Validations.Props
 {
     public class StringProperty : Property
     {

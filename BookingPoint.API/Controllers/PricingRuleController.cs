@@ -1,17 +1,17 @@
-﻿using BookingPoint.API.Application.Queries.Room;
-using BookingPoint.API.Application;
-using BookingPoint.API.Helpers;
-using BookingPoint.API.Models.DTO.Room;
+﻿using EnterprisePOS.API.Application.Queries.Room;
+using EnterprisePOS.API.Application;
+using EnterprisePOS.API.Helpers;
+using EnterprisePOS.API.Models.DTO.Room;
 using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using BookingPoint.API.Application.Queries.PricingRule;
-using BookingPoint.API.Models;
-using BookingPoint.API.Models.DTO.PricingRule;
-using BookingPoint.API.Application.Commands.PricingRule;
+using EnterprisePOS.API.Application.Queries.PricingRule;
+using EnterprisePOS.API.Models;
+using EnterprisePOS.API.Models.DTO.PricingRule;
+using EnterprisePOS.API.Application.Commands.PricingRule;
 using Microsoft.AspNetCore.Authorization;
 
-namespace BookingPoint.API.Controllers
+namespace EnterprisePOS.API.Controllers
 {
     [Authorize]
     [Route("PricingRule")]

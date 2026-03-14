@@ -1,7 +1,7 @@
 ﻿
-using BookingPoint.API.Configurations;
-using BookingPoint.API.Domain.DatabaseContext;
-using BookingPoint.API.Domain.Entities.User;
+using EnterprisePOS.API.Configurations;
+using EnterprisePOS.API.Domain.DatabaseContext;
+using EnterprisePOS.API.Domain.Entities.User;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -12,11 +12,11 @@ namespace JobPoint.API.Configurations.Registrar
         public void RegistrarService(IServiceCollection services, IConfiguration configuration)
         {
 
-            services.AddDbContext<BookingPointDbContext>(options =>
+            services.AddDbContext<EnterprisePOSDbContext>(options =>
             {
                 options.UseSqlServer(
                     configuration.GetConnectionString("DefaultConnection"),
-                    sql => sql.MigrationsAssembly("BookingPoint.API")
+                    sql => sql.MigrationsAssembly("EnterprisePOS.API")
                 );
                 options.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking);
             });
@@ -25,7 +25,7 @@ namespace JobPoint.API.Configurations.Registrar
             {
                 options.SignIn.RequireConfirmedAccount = false;
             })
-            .AddEntityFrameworkStores<BookingPointDbContext>()
+            .AddEntityFrameworkStores<EnterprisePOSDbContext>()
             .AddDefaultTokenProviders();
         }
     }

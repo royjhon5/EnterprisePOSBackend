@@ -1,7 +1,7 @@
 ﻿using Azure.Storage.Blobs;
 using Azure.Storage.Blobs.Models;
 
-namespace BookingPoint.API.Services.BlobStorageServices
+namespace EnterprisePOS.API.Services.BlobStorageServices
 {
     public class StorageBlobService : IStorageBlobService
     {

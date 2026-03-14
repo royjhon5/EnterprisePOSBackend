@@ -1,16 +1,16 @@
-﻿using BookingPoint.API.Constants;
-using BookingPoint.API.Domain.DatabaseContext;
-using BookingPoint.API.Services;
-using BookingPoint.API.Services.Validations.Props;
+﻿using EnterprisePOS.API.Constants;
+using EnterprisePOS.API.Domain.DatabaseContext;
+using EnterprisePOS.API.Services;
+using EnterprisePOS.API.Services.Validations.Props;
 using MediatR;
 
-namespace BookingPoint.API.Application.Commands.Room
+namespace EnterprisePOS.API.Application.Commands.Room
 {
     public class CreateRoomCommandHandler : IRequestHandler<CreateRoomCommand, CommandResult<long>>, IMediatorHandler
     {
-        private readonly BookingPointDbContext _context;
+        private readonly EnterprisePOSDbContext _context;
 
-        public CreateRoomCommandHandler(BookingPointDbContext context)
+        public CreateRoomCommandHandler(EnterprisePOSDbContext context)
         {
             _context = context;
         }

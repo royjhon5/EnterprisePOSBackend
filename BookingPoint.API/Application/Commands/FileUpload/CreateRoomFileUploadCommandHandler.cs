@@ -1,23 +1,23 @@
-﻿using BookingPoint.API.Domain.DatabaseContext;
-using BookingPoint.API.Domain.Entities.Rooms;
-using BookingPoint.API.Models.DTO.BlobStorage;
-using BookingPoint.API.Services;
-using BookingPoint.API.Services.BlobStorageServices;
-using BookingPoint.API.Services.Validations.Props;
+﻿using EnterprisePOS.API.Domain.DatabaseContext;
+using EnterprisePOS.API.Domain.Entities.Rooms;
+using EnterprisePOS.API.Models.DTO.BlobStorage;
+using EnterprisePOS.API.Services;
+using EnterprisePOS.API.Services.BlobStorageServices;
+using EnterprisePOS.API.Services.Validations.Props;
 using MediatR;
 using Microsoft.Extensions.Options;
 
-namespace BookingPoint.API.Application.Commands.FileUpload
+namespace EnterprisePOS.API.Application.Commands.FileUpload
 {
     public class CreateRoomFileUploadCommandHandler: IRequestHandler<CreateRoomFileUploadCommand, CommandResult<string>>, IMediatorHandler
     {
         private readonly IStorageBlobService _blobService;
         private readonly BlobContainerDTO _blobContainerOptions;
-        private readonly BookingPointDbContext _context;
+        private readonly EnterprisePOSDbContext _context;
 
         public CreateRoomFileUploadCommandHandler(IStorageBlobService storageBlobService,
             IOptions<BlobContainerDTO> blobContainerOptions,
-            BookingPointDbContext context)
+            EnterprisePOSDbContext context)
         {
             _context = context;
             _blobService = storageBlobService;

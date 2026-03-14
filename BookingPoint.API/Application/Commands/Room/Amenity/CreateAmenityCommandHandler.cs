@@ -1,12 +1,12 @@
-﻿using BookingPoint.API.Constants;
-using BookingPoint.API.Domain.DatabaseContext;
-using BookingPoint.API.Domain.Entities.Base;
-using BookingPoint.API.Services;
-using BookingPoint.API.Services.Validations.Props;
+﻿using EnterprisePOS.API.Constants;
+using EnterprisePOS.API.Domain.DatabaseContext;
+using EnterprisePOS.API.Domain.Entities.Base;
+using EnterprisePOS.API.Services;
+using EnterprisePOS.API.Services.Validations.Props;
 using MediatR;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 
-namespace BookingPoint.API.Application.Commands.Room.Amenity
+namespace EnterprisePOS.API.Application.Commands.Room.Amenity
 {
     /// <summary>
     /// FACILITY – Represents room facilities.
@@ -17,9 +17,9 @@ namespace BookingPoint.API.Application.Commands.Room.Amenity
     /// <returns></returns>
     public class CreateAmenityCommandHandler : IRequestHandler<CreateAmenityCommand, CommandResult<long>>, IMediatorHandler
     {
-        private readonly BookingPointDbContext _context;
+        private readonly EnterprisePOSDbContext _context;
 
-        public CreateAmenityCommandHandler(BookingPointDbContext context)
+        public CreateAmenityCommandHandler(EnterprisePOSDbContext context)
         {
             _context = context;
         }

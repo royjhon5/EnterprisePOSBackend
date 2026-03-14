@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BookingPoint.API.Services.Validations.Props
+namespace EnterprisePOS.API.Services.Validations.Props
 {
     public class Result
     {

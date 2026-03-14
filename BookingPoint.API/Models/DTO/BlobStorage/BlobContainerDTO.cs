@@ -1,4 +1,4 @@
-﻿namespace BookingPoint.API.Models.DTO.BlobStorage
+﻿namespace EnterprisePOS.API.Models.DTO.BlobStorage
 {
     public class BlobContainerDTO
     {

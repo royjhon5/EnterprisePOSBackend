@@ -1,4 +1,4 @@
-﻿namespace BookingPoint.API.Services
+﻿namespace EnterprisePOS.API.Services
 {
     public interface IService
     {

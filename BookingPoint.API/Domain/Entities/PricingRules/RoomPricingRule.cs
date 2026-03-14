@@ -1,8 +1,8 @@
-﻿using BookingPoint.API.Domain.Entities.Base;
-using BookingPoint.API.Domain.Entities.Rooms;
-using BookingPoint.API.Domain.Entities.Tenants;
+﻿using EnterprisePOS.API.Domain.Entities.Base;
+using EnterprisePOS.API.Domain.Entities.Rooms;
+using EnterprisePOS.API.Domain.Entities.Tenants;
 
-namespace BookingPoint.API.Domain.Entities.PricingRules
+namespace EnterprisePOS.API.Domain.Entities.PricingRules
 {
     public class RoomPricingRule : BaseEntity
     {

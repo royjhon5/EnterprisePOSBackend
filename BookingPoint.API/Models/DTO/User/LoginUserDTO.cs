@@ -1,4 +1,4 @@
-﻿namespace BookingPoint.API.Models.DTO.User
+﻿namespace EnterprisePOS.API.Models.DTO.User
 {
     public class LoginUserDTO
     {

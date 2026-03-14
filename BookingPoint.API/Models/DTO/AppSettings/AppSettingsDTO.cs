@@ -1,4 +1,4 @@
-﻿namespace BookingPoint.API.Models.DTO.AppSettings
+﻿namespace EnterprisePOS.API.Models.DTO.AppSettings
 {
     public class AppSettingsDTO
     {

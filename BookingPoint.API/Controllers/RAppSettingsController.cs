@@ -1,15 +1,15 @@
-﻿using BookingPoint.API.Application.Commands.Room;
-using BookingPoint.API.Application;
-using BookingPoint.API.Helpers;
-using BookingPoint.API.Models.DTO.Room;
+﻿using EnterprisePOS.API.Application.Commands.Room;
+using EnterprisePOS.API.Application;
+using EnterprisePOS.API.Helpers;
+using EnterprisePOS.API.Models.DTO.Room;
 using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using BookingPoint.API.Models.DTO.AppSettings;
-using BookingPoint.API.Application.Commands.AppSettings;
+using EnterprisePOS.API.Models.DTO.AppSettings;
+using EnterprisePOS.API.Application.Commands.AppSettings;
 using Microsoft.AspNetCore.Authorization;
 
-namespace BookingPoint.API.Controllers
+namespace EnterprisePOS.API.Controllers
 {
     /// <summary>
     /// FOR ADMIN TO STAFF MANAGEMENT

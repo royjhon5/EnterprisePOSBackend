@@ -1,4 +1,4 @@
-﻿namespace BookingPoint.API.Models
+﻿namespace EnterprisePOS.API.Models
 {
     public class ExtendedPageDetails
     {

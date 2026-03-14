@@ -1,18 +1,18 @@
-﻿using BookingPoint.API.Domain.DatabaseContext;
-using BookingPoint.API.Domain.Entities.PricingRules;
-using BookingPoint.API.Domain.Entities.User;
-using BookingPoint.API.Helpers;
-using BookingPoint.API.Models.DTO.PricingRule;
-using BookingPoint.API.Services;
+﻿using EnterprisePOS.API.Domain.DatabaseContext;
+using EnterprisePOS.API.Domain.Entities.PricingRules;
+using EnterprisePOS.API.Domain.Entities.User;
+using EnterprisePOS.API.Helpers;
+using EnterprisePOS.API.Models.DTO.PricingRule;
+using EnterprisePOS.API.Services;
 using MediatR;
 
-namespace BookingPoint.API.Application.Queries.PricingRule
+namespace EnterprisePOS.API.Application.Queries.PricingRule
 {
     public class GetRoomPricingRuleBySearchQueryHandler : IRequestHandler<GetRoomPricingRuleBySearchQuery, QueryPageResult<List<CreatePricingRuleResultDTO>>>, IMediatorHandler
     {
-        private readonly BookingPointDbContext _context;
+        private readonly EnterprisePOSDbContext _context;
 
-        public GetRoomPricingRuleBySearchQueryHandler(BookingPointDbContext context)
+        public GetRoomPricingRuleBySearchQueryHandler(EnterprisePOSDbContext context)
         {
             _context = context;
         }

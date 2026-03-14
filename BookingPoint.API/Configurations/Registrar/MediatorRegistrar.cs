@@ -1,5 +1,5 @@
-﻿using BookingPoint.API.Configurations;
-using BookingPoint.API.Services;
+﻿using EnterprisePOS.API.Configurations;
+using EnterprisePOS.API.Services;
 using MediatR;
 
 namespace JobPoint.API.Configurations.Registrar
