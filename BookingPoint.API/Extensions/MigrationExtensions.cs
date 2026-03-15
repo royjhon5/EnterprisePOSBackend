@@ -13,7 +13,7 @@ namespace EnterprisePOS.API.Extensions
         {
             using IServiceScope scope = app.ApplicationServices.CreateAsyncScope();
             using EnterprisePOSDbContext context = scope.ServiceProvider.GetRequiredService<EnterprisePOSDbContext>();
-            var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<ApplicationUserRole>>();
+            var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<ApplicationRole>>();
             var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
 
             await Seed.InitializeAsync(context, roleManager, userManager);

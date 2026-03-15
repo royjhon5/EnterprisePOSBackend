@@ -5,29 +5,39 @@ namespace EnterprisePOS.API.Domain.Entities.User
 {
     public class ApplicationUser : IdentityUser
     {
-        public long TenantId { set; get; }
-        public virtual Tenant Tenant { set; get; }
-        public string FirstName { set; get; }
-        public string LastName { set; get; }
-        public DateTimeOffset? DateOfBirth { set; get; }
+        public long TenantId { get; set; }
+        public virtual Tenant Tenant { get; set; } = default!;
+
+        public long? DefaultBranchId { get; set; }
+        public virtual Branch.Branch? DefaultBranch { get; set; }
+
+        public string FirstName { get; set; } = default!;
+        public string LastName { get; set; } = default!;
+        public DateTimeOffset? DateOfBirth { get; set; }
         public string? PhotoUrl { get; set; }
-        public string? Nationality { set; get; }
-        public string? CivilStatus { set; get; }
+        public string? Nationality { get; set; }
+        public string? CivilStatus { get; set; }
         public string? Suffix { get; set; }
         public string? Gender { get; set; }
-        public string? Religion { set; get; }
-        public string? Occupation { set; get; }
+        public string? Religion { get; set; }
+        public string? Occupation { get; set; }
         public string? MobileNumber { get; set; }
         public string? Address { get; set; }
-        public bool? IsDisabled { get; set; }
-        public DateTimeOffset DateCreated { set; get; }
+
+        public bool IsDisabled { get; set; }
+        public bool IsApproved { get; set; }
+        public bool IsDeleted { get; set; }
+        public bool IsActive { get; set; } = true;
+        public bool MustChangePassword { get; set; }
+
+        public DateTimeOffset DateCreated { get; set; }
         public string? CreatedById { get; set; }
         public string? CreatedBy { get; set; }
         public string? LastModifiedById { get; set; }
         public string? LastModifiedBy { get; set; }
         public DateTimeOffset? LastModifiedDate { get; set; }
-        public bool IsDeleted { get; set; }
-        public bool IsApproved { set; get; }
+
         public string? RefreshToken { get; set; }
+        public DateTimeOffset? LastLoginDate { get; set; }
     }
 }

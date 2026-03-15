@@ -90,7 +90,7 @@ namespace EnterprisePOS.API.Application.Commands.User
                     }
                 };
 
-                if (user.IsDisabled.HasValue && user.IsDisabled.Value || user.IsDeleted)
+                if (user.IsDisabled && user.IsDisabled || user.IsDeleted)
                 {
                     return new CommandResult<LoginUserDTO>
                     {

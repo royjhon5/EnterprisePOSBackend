@@ -1,5 +1,4 @@
-﻿
-using EnterprisePOS.API.Configurations;
+﻿using EnterprisePOS.API.Configurations;
 using EnterprisePOS.API.Domain.DatabaseContext;
 using EnterprisePOS.API.Domain.Entities.User;
 using Microsoft.AspNetCore.Identity;
@@ -11,17 +10,22 @@ namespace JobPoint.API.Configurations.Registrar
     {
         public void RegistrarService(IServiceCollection services, IConfiguration configuration)
         {
+            var connectionString = configuration.GetConnectionString("DefaultConnection");
 
             services.AddDbContext<EnterprisePOSDbContext>(options =>
             {
-                options.UseSqlServer(
-                    configuration.GetConnectionString("DefaultConnection"),
+                var connectionString = configuration.GetConnectionString("DefaultConnection");
+
+                options.UseMySql(
+                    connectionString,
+                    new MySqlServerVersion(new Version(8, 0, 36)),
                     sql => sql.MigrationsAssembly("EnterprisePOS.API")
                 );
+
                 options.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking);
             });
 
-            services.AddIdentity<ApplicationUser, ApplicationUserRole>(options =>
+            services.AddIdentity<ApplicationUser, ApplicationRole>(options =>
             {
                 options.SignIn.RequireConfirmedAccount = false;
             })

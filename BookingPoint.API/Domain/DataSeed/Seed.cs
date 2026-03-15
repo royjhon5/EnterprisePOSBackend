@@ -12,7 +12,7 @@ namespace EnterprisePOS.API.Domain.DataSeed
     public static class Seed
     {
         public static async Task InitializeAsync(EnterprisePOSDbContext context,
-             RoleManager<ApplicationUserRole> roleManager,
+             RoleManager<ApplicationRole> roleManager,
              UserManager<ApplicationUser> userManager)
         {
             await context.Database.EnsureCreatedAsync();
@@ -21,20 +21,19 @@ namespace EnterprisePOS.API.Domain.DataSeed
             string[] roles = new[]
             {
                 RoleTypes.ADMIN,
-                RoleTypes.STAFF,
-                RoleTypes.RECEPTIONIST,
-                RoleTypes.MANAGER,
-                RoleTypes.HOUSEKEEPING,
-                RoleTypes.GUEST,
-                RoleTypes.MAINTENANCE,
-                RoleTypes.ACCOUNTING
+                RoleTypes.TenantOwner,
+                RoleTypes.TenantAdmin,
+                RoleTypes.BranchManager,
+                RoleTypes.Cashier,
+                RoleTypes.InventoryManager,
+                RoleTypes.Accountant
             };
 
             foreach (var roleName in roles)
             {
                 if (!await roleManager.RoleExistsAsync(roleName))
                 {
-                    await roleManager.CreateAsync(new ApplicationUserRole()
+                    await roleManager.CreateAsync(new ApplicationRole()
                     {
                         Name = roleName
                     });
@@ -71,7 +70,7 @@ namespace EnterprisePOS.API.Domain.DataSeed
                 return;
 
             // --- Seed User ---
-            if (!await context.ApplicationUsers.AnyAsync(u => u.TenantId == localhostTenant.Id))
+            if (!await context.Users.AnyAsync(u => u.TenantId == localhostTenant.Id))
             {
                 var defaultUser = new ApplicationUser
                 {

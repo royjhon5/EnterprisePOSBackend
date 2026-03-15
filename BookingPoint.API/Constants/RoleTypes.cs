@@ -4,16 +4,13 @@
     {
         // Administrative roles
         public const string ADMIN = "ADMIN";
-        public const string MANAGER = "MANAGER";
-        public const string ACCOUNTING = "ACCOUNTING";
+        public const string TenantOwner = "TenantOwner";
+        public const string TenantAdmin = "TenantAdmin";
 
         // Operational roles
-        public const string STAFF = "STAFF";
-        public const string RECEPTIONIST = "RECEPTIONIST";
-        public const string HOUSEKEEPING = "HOUSEKEEPING";
-        public const string MAINTENANCE = "MAINTENANCE";
-
-        // Guest role
-        public const string GUEST = "GUEST";
+        public const string BranchManager = "BranchManager";
+        public const string Cashier = "Cashier";
+        public const string InventoryManager = "InventoryManager";
+        public const string Accountant = "Accountant";
     }
 }
