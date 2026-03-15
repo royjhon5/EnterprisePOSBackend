@@ -1,9 +1,4 @@
 ﻿using EnterprisePOS.API.Domain.Entities.Base;
-using EnterprisePOS.API.Domain.Entities.Bookings;
-using EnterprisePOS.API.Domain.Entities.Guests;
-using EnterprisePOS.API.Domain.Entities.Inventories;
-using EnterprisePOS.API.Domain.Entities.Payments;
-using EnterprisePOS.API.Domain.Entities.Rooms;
 using EnterprisePOS.API.Domain.Entities.User;
 using Microsoft.EntityFrameworkCore;
 
@@ -22,10 +17,5 @@ namespace EnterprisePOS.API.Domain.Entities.Tenants
         public string Email { set; get; }
         public ICollection<TenantSetting>? TenantSettings { set; get; }
         public ICollection<ApplicationUser>? ApplicationUsers { set; get; }
-        public ICollection<Guest>? Guests { set; get; }
-        public ICollection<Booking>? Bookings { set; get; }
-        public ICollection<Room>? Rooms { set; get; }
-        public ICollection<Payment>? Payments { set; get; }
-        public ICollection<InventoryItem>? InventoryItems { set; get; }
     }
 }
