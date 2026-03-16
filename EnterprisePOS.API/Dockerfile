@@ -3,15 +3,15 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 # Copy csproj first
-COPY BookingPoint.API/*.csproj BookingPoint.API/
-RUN dotnet restore BookingPoint.API/BookingPoint.API.csproj
+COPY EnterprisePOS.API/*.csproj EnterprisePOS.API/
+RUN dotnet restore EnterprisePOS.API/EnterprisePOS.API.csproj
 
 # Copy everything else
 COPY . .
 
 # Publish
-WORKDIR /src/BookingPoint.API
-RUN dotnet publish BookingPoint.API.csproj -c Release -o /app/publish /p:UseAppHost=false
+WORKDIR /src/EnterprisePOS.API
+RUN dotnet publish EnterprisePOS.API.csproj -c Release -o /app/publish /p:UseAppHost=false
 
 # Runtime stage
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
@@ -21,4 +21,4 @@ COPY --from=build /app/publish .
 ENV ASPNETCORE_URLS=http://+:10000
 EXPOSE 10000
 
-ENTRYPOINT ["dotnet", "BookingPoint.API.dll"]
+ENTRYPOINT ["dotnet", "EnterprisePOS.API.dll"]

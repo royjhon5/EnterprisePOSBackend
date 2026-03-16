@@ -1,17 +1,24 @@
 # Build stage
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
-WORKDIR /app
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
 
+# Copy csproj first
+COPY EnterprisePOS.API/*.csproj EnterprisePOS.API/
+RUN dotnet restore EnterprisePOS.API/EnterprisePOS.API.csproj
+
+# Copy everything else
 COPY . .
 
-RUN dotnet restore
-RUN dotnet publish -c Release -o out
+# Publish
+WORKDIR /src/EnterprisePOS.API
+RUN dotnet publish EnterprisePOS.API.csproj -c Release -o /app/publish /p:UseAppHost=false
 
 # Runtime stage
-FROM mcr.microsoft.com/dotnet/aspnet:8.0
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app
+COPY --from=build /app/publish .
 
-COPY --from=build /app/out .
+ENV ASPNETCORE_URLS=http://+:10000
+EXPOSE 10000
 
-EXPOSE 8080
-ENTRYPOINT ["dotnet", "BookingPoint.API.dll"]
+ENTRYPOINT ["dotnet", "EnterprisePOS.API.dll"]
