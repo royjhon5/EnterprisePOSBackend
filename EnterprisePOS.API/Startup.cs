@@ -1,4 +1,5 @@
 ﻿using EnterprisePOS.API.Configurations;
+using EnterprisePOS.API.Services.TenantServices;
 using System.Globalization;
 
 namespace EnterprisePOS.API
@@ -15,6 +16,7 @@ namespace EnterprisePOS.API
         public virtual void ConfigureServices(IServiceCollection services)
         {
             services.AddSignalR();
+            services.AddScoped<ITenantService, TenantService>();
             services.AddCors(options =>
             {
                 options.AddPolicy(name: "ClientSideDevelopmentOrigin",

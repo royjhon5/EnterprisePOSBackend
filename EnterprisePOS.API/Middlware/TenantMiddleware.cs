@@ -8,11 +8,26 @@ namespace EnterprisePOS.API.Middlware
 
         public TenantMiddleware(RequestDelegate next) => _next = next;
 
-        public async Task InvokeAsync(HttpContext context, 
-            ITenantService tenantService)
+        public async Task InvokeAsync(HttpContext context, ITenantService tenantService)
         {
+            var path = context.Request.Path.Value ?? "";
+            if (path.StartsWith("/swagger"))
+            {
+                await _next(context);
+                return;
+            }
+
             var host = context.Request.Host.Host;
-            await tenantService.SetTenantAsync(host);
+
+            try
+            {
+                await tenantService.SetTenantAsync(host);
+            }
+            catch
+            {
+                // fallback tenant
+            }
+
             await _next(context);
         }
     }
