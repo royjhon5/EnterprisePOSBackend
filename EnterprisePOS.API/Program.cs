@@ -28,7 +28,11 @@ namespace EnterprisePOS.API
                 config.AddEnvironmentVariables();
             }).UseDefaultServiceProvider(
                    (_, options) => { options.ValidateScopes = false; });
-
+            //builder.WebHost.ConfigureKestrel(serverOptions =>
+            //{
+            //    var port = Environment.GetEnvironmentVariable("PORT") ?? "10000";
+            //    serverOptions.ListenAnyIP(int.Parse(port));
+            //});
             var startup = new Startup(builder.Configuration);
             startup.ConfigureServices(builder.Services);
             builder.Services.AddAuthorization();
