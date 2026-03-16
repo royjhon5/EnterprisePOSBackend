@@ -1,5 +1,5 @@
-using Hangfire.Dashboard;
 using Hangfire;
+using Hangfire.Dashboard;
 using EnterprisePOS.API.HangfireDashboard;
 using EnterprisePOS.API.Extensions;
 using EnterprisePOS.API.Middlware;
@@ -10,16 +10,13 @@ namespace EnterprisePOS.API
     {
         public static void Main(string[] args)
         {
-            var builder = WebApplication.CreateBuilder(args);
-
             var env = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") ?? "Production";
 
-            builder.Services.AddControllers();
-            builder.Services.AddEndpointsApiExplorer();
-            builder.Services.AddSwaggerGen();
+            var builder = WebApplication.CreateBuilder(args);
 
-            builder.Host.ConfigureAppConfiguration(config =>
+            builder.Host.ConfigureAppConfiguration((context, config) =>
             {
+                config.Sources.Clear();
                 config.AddJsonFile("appsettings.json", optional: true, reloadOnChange: false);
                 config.AddJsonFile($"appsettings.{env}.json", optional: true, reloadOnChange: false);
                 config.AddEnvironmentVariables();
@@ -28,15 +25,21 @@ namespace EnterprisePOS.API
                 options.ValidateScopes = false;
             });
 
-            var startup = new Startup(builder.Configuration);
-            startup.ConfigureServices(builder.Services);
+            builder.Services.AddControllers();
+            builder.Services.AddEndpointsApiExplorer();
+            builder.Services.AddSwaggerGen();
 
-            builder.Services.AddAuthorization();
             builder.WebHost.ConfigureKestrel(serverOptions =>
             {
                 var port = Environment.GetEnvironmentVariable("PORT") ?? "10000";
                 serverOptions.ListenAnyIP(int.Parse(port));
             });
+
+            var startup = new Startup(builder.Configuration);
+            startup.ConfigureServices(builder.Services);
+
+            builder.Services.AddAuthorization();
+
             var app = builder.Build();
 
             app.UseCors("ClientSideDevelopmentOrigin");
@@ -45,7 +48,6 @@ namespace EnterprisePOS.API
             app.UseMiddleware<GlobalExceptionMiddleware>();
             //app.ApplyMigrations().GetAwaiter().GetResult();
             app.UseRouting();
-            app.UseHttpsRedirection();
             app.UseCookiePolicy();
             app.UseAuthentication();
             app.UseAuthorization();
@@ -55,7 +57,7 @@ namespace EnterprisePOS.API
             app.UseEndpoints(endpoints =>
             {
                 endpoints.MapControllers();
-                endpoints.MapHangfireDashboard("/hangfire", new DashboardOptions()
+                endpoints.MapHangfireDashboard("/hangfire", new DashboardOptions
                 {
                     Authorization = new List<IDashboardAuthorizationFilter>
                     {
