@@ -43,7 +43,7 @@ namespace EnterprisePOS.API
             app.UseHttpsRedirection();
             app.UseMiddleware<TenantMiddleware>();
             app.UseMiddleware<GlobalExceptionMiddleware>();
-            app.ApplyMigrations().GetAwaiter().GetResult();
+            //app.ApplyMigrations().GetAwaiter().GetResult();
             app.UseRouting();
             app.UseHttpsRedirection();
             app.UseCookiePolicy();
