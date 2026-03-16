@@ -54,17 +54,17 @@ namespace EnterprisePOS.API
             app.UseSwagger();
             app.UseSwaggerUI();
 
-            app.UseEndpoints(endpoints =>
-            {
-                endpoints.MapControllers();
-                endpoints.MapHangfireDashboard("/hangfire", new DashboardOptions
-                {
-                    Authorization = new List<IDashboardAuthorizationFilter>
-                    {
-                        new EnterprisePOSHangfireDashboard()
-                    }
-                });
-            });
+            //app.UseEndpoints(endpoints =>
+            //{
+            //    endpoints.MapControllers();
+            //    endpoints.MapHangfireDashboard("/hangfire", new DashboardOptions
+            //    {
+            //        Authorization = new List<IDashboardAuthorizationFilter>
+            //        {
+            //            new EnterprisePOSHangfireDashboard()
+            //        }
+            //    });
+            //});
 
             app.Run();
         }

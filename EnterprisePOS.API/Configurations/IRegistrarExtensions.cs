@@ -8,7 +8,7 @@
                 typeof(IRegistrar).IsAssignableFrom(x) && !x.IsInterface && !x.IsAbstract)
                 .Select(Activator.CreateInstance).Cast<IRegistrar>().ToList();
 
-            installers.ForEach(installer => installer.RegistrarService(services, configuration));
+            //installers.ForEach(installer => installer.RegistrarService(services, configuration));
         }
     }
 }
