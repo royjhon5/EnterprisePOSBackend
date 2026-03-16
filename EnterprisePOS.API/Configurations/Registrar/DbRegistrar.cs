@@ -12,10 +12,11 @@ namespace JobPoint.API.Configurations.Registrar
         {
             var connectionString = configuration.GetConnectionString("DefaultConnection");
 
+            if (string.IsNullOrWhiteSpace(connectionString))
+                throw new InvalidOperationException("Connection string 'DefaultConnection' is missing.");
+
             services.AddDbContext<EnterprisePOSDbContext>(options =>
             {
-                var connectionString = configuration.GetConnectionString("DefaultConnection");
-
                 options.UseMySql(
                     connectionString,
                     new MySqlServerVersion(new Version(8, 0, 36)),
