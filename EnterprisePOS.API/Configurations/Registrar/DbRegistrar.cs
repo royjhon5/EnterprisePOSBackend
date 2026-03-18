@@ -4,7 +4,7 @@ using EnterprisePOS.API.Domain.Entities.User;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
-namespace JobPoint.API.Configurations.Registrar
+namespace EnterprisePOS.API.Configurations.Registrar
 {
     public class DbRegistrar : IRegistrar
     {

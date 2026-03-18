@@ -9,7 +9,7 @@ using Microsoft.AspNetCore.RateLimiting;
 
 namespace EnterprisePOS.API.Controllers
 {
-    [Route("Auth")]
+    [Route("/api/v1/auth")]
     public class AuthController : ControllerBase
     {
         private readonly IMediator _mediator;
@@ -26,6 +26,14 @@ namespace EnterprisePOS.API.Controllers
             var result = await _mediator.Send(new LoginUserCommand(model) { });
 
             return ResultHelper.ToObjectResult(result, result.StatusCode);
+        }
+
+
+        [HttpPost("refresh-token")]
+        public async Task<IActionResult> RefreshToken([FromBody] RefreshTokenRequestDTO request)
+        {
+            var result = await _mediator.Send(new RefreshTokenCommand(request));
+            return StatusCode((int)result.StatusCode, result);
         }
     }
 }

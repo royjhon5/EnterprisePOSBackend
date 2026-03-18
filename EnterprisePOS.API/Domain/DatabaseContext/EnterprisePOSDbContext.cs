@@ -20,11 +20,11 @@ namespace EnterprisePOS.API.Domain.DatabaseContext
 {
     public class EnterprisePOSDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, string>
     {
-        private readonly ITenantService _tenantService;
+        private readonly ITenantService? _tenantService;
 
         public EnterprisePOSDbContext(
             DbContextOptions<EnterprisePOSDbContext> options,
-            ITenantService tenantService)
+            ITenantService? tenantService = null)
             : base(options)
         {
             _tenantService = tenantService;
@@ -60,6 +60,7 @@ namespace EnterprisePOS.API.Domain.DatabaseContext
 
         public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
         public DbSet<SyncQueue> SyncQueues => Set<SyncQueue>();
+        public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
 
         protected override void OnModelCreating(ModelBuilder builder)
         {

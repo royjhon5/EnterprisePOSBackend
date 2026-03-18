@@ -7,7 +7,6 @@ using EnterprisePOS.API.Services.AuthServices;
 using EnterprisePOS.API.Services.Validations.Props;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
 using System.Net;
 
 namespace EnterprisePOS.API.Application.Commands.User
@@ -19,7 +18,8 @@ namespace EnterprisePOS.API.Application.Commands.User
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly IAuthService _authService;
 
-        public LoginUserCommandHandler(SignInManager<ApplicationUser> signInManager,
+        public LoginUserCommandHandler(
+            SignInManager<ApplicationUser> signInManager,
             UserManager<ApplicationUser> userManager,
             IAuthService authService,
             EnterprisePOSDbContext context)
@@ -40,97 +40,117 @@ namespace EnterprisePOS.API.Application.Commands.User
             {
                 return new CommandResult<LoginUserDTO>
                 {
-                    StatusCode = System.Net.HttpStatusCode.BadRequest,
+                    StatusCode = HttpStatusCode.BadRequest,
                     ValidatorError = validator.AsValidationError()
                 };
             }
 
-            
-             
-            var result = await _signInManager.PasswordSignInAsync(request.Login.UserName,
-             request.Login.Password,
-             isPersistent: false,
-             lockoutOnFailure: true);
+            var user = await _userManager.FindByNameAsync(request.Login.UserName);
 
-            
-
-            if (result.Succeeded)
+            if (user is null)
             {
-                var user = await _userManager.FindByNameAsync(request.Login.UserName);
-
-                if (user is null) return new CommandResult<LoginUserDTO>
-                {
-                    StatusCode = System.Net.HttpStatusCode.BadRequest,
-                    ValidatorError = new ValidationError
-                    {
-                        Message = "User not found!"
-                    }
-                };
-
-                if (!user.EmailConfirmed)
-                {
-                    return new CommandResult<LoginUserDTO>
-                    {
-                        StatusCode = HttpStatusCode.Forbidden,
-                        ValidatorError = new ValidationError
-                        {
-                            Message = "Please confirm your email before signing in."
-                        }
-                    };
-                }
-
-                var roles = await _userManager.GetRolesAsync(user);
-
-                if (!roles.Any()) return new CommandResult<LoginUserDTO>
-                {
-                    StatusCode = System.Net.HttpStatusCode.BadRequest,
-                    ValidatorError = new ValidationError
-                    {
-                        Message = "User role not found!"
-                    }
-                };
-
-                if (user.IsDisabled && user.IsDisabled || user.IsDeleted)
-                {
-                    return new CommandResult<LoginUserDTO>
-                    {
-                        StatusCode = System.Net.HttpStatusCode.Forbidden,
-                        ValidatorError =
-                        {
-                            Message = "Your account is currently disabled!"
-                        }
-                    };
-                }
-
-                string roleType = roles.FirstOrDefault()!;
-                string token = _authService.GenerateJwtToken(user.Id, roleType, user.TenantId);
-
                 return new CommandResult<LoginUserDTO>
                 {
-                    Response = new LoginUserDTO
+                    StatusCode = HttpStatusCode.BadRequest,
+                    ValidatorError = new ValidationError
                     {
-                        TenantId = user.TenantId,
-                        Token = token,
-                        UserId = user.Id,
-                        FirstName = user.FirstName,
-                        LastName = user.LastName,
-                        Email = user.Email!,
-                        MobileNumber = user.MobileNumber,
-                        RoleType = roles.FirstOrDefault()!
-                    },
-                    StatusCode = System.Net.HttpStatusCode.OK
+                        Message = "Invalid username or password."
+                    }
                 };
             }
 
+            if (user.IsDeleted)
+            {
+                return new CommandResult<LoginUserDTO>
+                {
+                    StatusCode = HttpStatusCode.Forbidden,
+                    ValidatorError = new ValidationError
+                    {
+                        Message = "Your account is no longer available."
+                    }
+                };
+            }
+
+            if (user.IsDisabled)
+            {
+                return new CommandResult<LoginUserDTO>
+                {
+                    StatusCode = HttpStatusCode.Forbidden,
+                    ValidatorError = new ValidationError
+                    {
+                        Message = "Your account is currently disabled."
+                    }
+                };
+            }
+
+            if (!user.EmailConfirmed)
+            {
+                return new CommandResult<LoginUserDTO>
+                {
+                    StatusCode = HttpStatusCode.Forbidden,
+                    ValidatorError = new ValidationError
+                    {
+                        Message = "Please confirm your email before signing in."
+                    }
+                };
+            }
+
+            var result = await _signInManager.CheckPasswordSignInAsync(user, request.Login.Password, lockoutOnFailure: true);
+
+            if (result.IsLockedOut)
+            {
+                return new CommandResult<LoginUserDTO>
+                {
+                    StatusCode = HttpStatusCode.Forbidden,
+                    ValidatorError = new ValidationError
+                    {
+                        Message = "Account is locked due to multiple failed attempts."
+                    }
+                };
+            }
+
+            if (!result.Succeeded)
+            {
+                return new CommandResult<LoginUserDTO>
+                {
+                    StatusCode = HttpStatusCode.BadRequest,
+                    ValidatorError = new ValidationError
+                    {
+                        Message = "Invalid username or password."
+                    }
+                };
+            }
+
+            var roles = await _userManager.GetRolesAsync(user);
+
+            if (!roles.Any())
+            {
+                return new CommandResult<LoginUserDTO>
+                {
+                    StatusCode = HttpStatusCode.BadRequest,
+                    ValidatorError = new ValidationError
+                    {
+                        Message = "User role not found."
+                    }
+                };
+            }
+
+            var roleType = roles.First();
+            var token = _authService.GenerateJwtToken(user.Id, roleType, user.TenantId);
 
             return new CommandResult<LoginUserDTO>
             {
-                StatusCode = System.Net.HttpStatusCode.BadRequest,
-                ValidatorError = new ValidationError
+                StatusCode = HttpStatusCode.OK,
+                Response = new LoginUserDTO
                 {
-                    Message = result.IsLockedOut
-                    ? "Account is locked due to multiple failed attempts."
-                    : "Invalid username or password."
+                    TenantId = user.TenantId,
+                    AccessToken = token,
+                    UserId = user.Id,
+                    FirstName = user.FirstName,
+                    LastName = user.LastName,
+                    Email = user.Email!,
+                    MobileNumber = user.MobileNumber,
+                    RoleType = roles.FirstOrDefault()!
                 }
             };
         }

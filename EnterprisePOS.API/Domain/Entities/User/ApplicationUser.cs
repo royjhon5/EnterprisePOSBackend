@@ -39,5 +39,6 @@ namespace EnterprisePOS.API.Domain.Entities.User
 
         public string? RefreshToken { get; set; }
         public DateTimeOffset? LastLoginDate { get; set; }
+        public ICollection<RefreshToken> RefreshTokens { get; set; } = new List<RefreshToken>();
     }
 }

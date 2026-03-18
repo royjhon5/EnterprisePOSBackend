@@ -10,7 +10,7 @@ using Microsoft.AspNetCore.Authorization;
 namespace EnterprisePOS.API.Controllers
 {
     [Authorize]
-    [Route("Tenant")]
+    [Route("/api/v1/tenant")]
     public class TenantController : ControllerBase
     {
         private readonly IMediator _mediator;
@@ -24,7 +24,6 @@ namespace EnterprisePOS.API.Controllers
         public async Task<ActionResult<QueryResult<CreateTenantResultDTO>>> Get([FromQuery] string domain)
         {
             var result = await _mediator.Send(new GetTenantByDomainQuery(domain));
-
             return ResultHelper.ToObjectResult(result, result.StatusCode);
         }
     }

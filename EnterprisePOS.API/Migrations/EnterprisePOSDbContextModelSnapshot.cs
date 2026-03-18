@@ -1658,6 +1658,58 @@ namespace EnterprisePOS.API.Migrations
                     b.ToTable("Permissions", (string)null);
                 });
 
+            modelBuilder.Entity("EnterprisePOS.API.Domain.Entities.User.RefreshToken", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("ApplicationUserId")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("CreatedByIp")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsUsed")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime?>("RevokedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("RevokedByIp")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("Token")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ApplicationUserId");
+
+                    b.HasIndex("Token")
+                        .IsUnique();
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("RefreshTokens", (string)null);
+                });
+
             modelBuilder.Entity("EnterprisePOS.API.Domain.Entities.User.RolePermission", b =>
                 {
                     b.Property<long>("Id")
@@ -2213,6 +2265,21 @@ namespace EnterprisePOS.API.Migrations
                     b.Navigation("Tenant");
                 });
 
+            modelBuilder.Entity("EnterprisePOS.API.Domain.Entities.User.RefreshToken", b =>
+                {
+                    b.HasOne("EnterprisePOS.API.Domain.Entities.User.ApplicationUser", null)
+                        .WithMany("RefreshTokens")
+                        .HasForeignKey("ApplicationUserId");
+
+                    b.HasOne("EnterprisePOS.API.Domain.Entities.User.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("EnterprisePOS.API.Domain.Entities.User.RolePermission", b =>
                 {
                     b.HasOne("EnterprisePOS.API.Domain.Entities.User.Permission", "Permission")
@@ -2318,6 +2385,11 @@ namespace EnterprisePOS.API.Migrations
                     b.Navigation("TenantSettings");
 
                     b.Navigation("TenantSubscriptions");
+                });
+
+            modelBuilder.Entity("EnterprisePOS.API.Domain.Entities.User.ApplicationUser", b =>
+                {
+                    b.Navigation("RefreshTokens");
                 });
 #pragma warning restore 612, 618
         }
